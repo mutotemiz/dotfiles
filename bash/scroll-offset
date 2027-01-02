@@ -1,0 +1,12 @@
+# Keep empty lines below the prompt
+bottom_space() {
+    local status=$? lines=8 i
+    for ((i = 0; i < lines; i++)); do
+        printf '\eD'            # move down, scrolling if needed
+    done
+    printf '\e[%dA' "$lines"    # move back up
+    return $status              # keep the exit code for your prompt
+}
+if [[ $TERM_PROGRAM == ghostty && -z $VSCODE_INJECTION && -z $VSCODE_IPC_HOOK_CLI && -z $VSCODE_GIT_IPC_HANDLE ]]; then
+    PROMPT_COMMAND="bottom_space${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+fi
