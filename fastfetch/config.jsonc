@@ -1,16 +1,21 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "logo": {
-    "source": "opensuse",
-    "padding": { "top": 2 }
+ "logo": {
+  "source": "opensuse",
+  "padding": { "top": 2 },
+  "color": { "1": "38;2;115;186;37" }
+},
+"display": {
+  "separator": ".......... ",
+  "color": {
+    "keys": "38;2;115;186;37",
+    "title": "38;2;115;186;37"
   },
-  "display": {
-    "separator": ".......... ",
-    "key": {
-      "color": "38;5;113",
-      "width": 12
-    }
-  },
+  "key": { "width": 12 },
+  "percent": {
+    "color": { "green": "38;2;115;186;37" }
+  }
+}, 
   "modules": [
     "break",
     "title",
